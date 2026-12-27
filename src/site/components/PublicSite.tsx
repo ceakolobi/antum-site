@@ -21,6 +21,7 @@ import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, caminhoServic
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
 import { AntumLogo, ThemeToggle, type ThemeMode } from './BrandChrome';
 import { PaginaModelos } from './PaginaModelos';
+import { PaginaSistemas, TAREFAS_ROBO } from './PaginaSistemas';
 
 type PublicSection = keyof typeof CAMINHOS;
 
@@ -125,6 +126,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
 
   const navItems: Array<{ id: PublicSection; label: string }> = [
     { id: 'home', label: 'Home' },
+    { id: 'sistemas', label: 'RPA, SaaS e CRM' },
     { id: 'produtos', label: 'Serviços' },
     { id: 'modelos', label: 'Modelos' },
     { id: 'portfolio', label: 'Portfólio' },
@@ -265,18 +267,17 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
                       Você cuida do seu negócio. A tecnologia cuida do trabalho repetido.
                     </h1>
                     <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                      A Antum cria o site que traz o cliente, a atendente de IA que responde na hora e o sistema que organiza tudo. Você conta o problema, a gente explica sem complicar e resolve.
+                      A Antum cria robôs que fazem as tarefas repetidas, sistemas que organizam a empresa e a atendente de IA que responde o cliente na hora. Você conta o problema, a gente explica sem complicar e resolve.
                     </p>
 
                     <div className="mt-8 flex flex-wrap items-center gap-4">
-                      <button
-                        type="button"
-                        onClick={() => marinaProduct && onStartCheckout(marinaProduct)}
+                      <LinkInterno
+                        para={CAMINHOS.sistemas}
                         className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        Testar a Marina por 7 dias
+                        Ver o que o robô faz
                         <ArrowRight className="w-4 h-4" />
-                      </button>
+                      </LinkInterno>
                       <LinkInterno
                         para={CAMINHOS.produtos}
                         className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -340,6 +341,50 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
                       Contratos, 2ª via e pedidos na sua Área do Cliente
                     </div>
                   </div>
+                </div>
+              </div>
+            </section>
+
+            {/* RPA em destaque */}
+            <section className="py-16 lg:py-20 bg-[#0B1120] text-white">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+                <div className="lg:col-span-7">
+                  <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1]" style={{ textWrap: 'balance' }}>
+                    RPA: o robô que trabalha no seu computador
+                  </h2>
+                  <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                    Ele usa os mesmos programas que a sua equipe usa hoje. Você mostra a tarefa uma vez, ele aprende o caminho e avisa quando algo sai do esperado.
+                  </p>
+                  <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                    {TAREFAS_ROBO.map(([Icone, nome]) => (
+                      <li key={nome} className="flex items-center gap-3 font-semibold">
+                        <Icone className="w-5 h-5 shrink-0 text-blue-300" aria-hidden="true" /> {nome}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-9 flex flex-wrap gap-3">
+                    <LinkInterno
+                      para={CAMINHOS.sistemas}
+                      className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#2563EB] rounded-lg transition-colors"
+                    >
+                      Conhecer RPA, SaaS e CRM <ArrowRight className="w-4 h-4" />
+                    </LinkInterno>
+                    <a
+                      href={buildWhatsAppUrl(ANTUM_DEFAULT_WHATSAPP, 'Olá! Tenho uma tarefa repetitiva e quero saber se um robô (RPA) consegue fazer.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/40 rounded-lg transition-colors"
+                    >
+                      <MessageSquare className="w-4 h-4" /> Contar a minha tarefa
+                    </a>
+                  </div>
+                </div>
+                <div className="lg:col-span-5 min-h-[260px] rounded-xl overflow-hidden relative">
+                  <ImageWithFallback
+                    src="/imagens/antum-rpa-contabilidade-documentos-automacao-servicos-de-automacao-e-tecnologia-no-brasil.jpg"
+                    alt="Profissional somando documentos com calculadora ao lado do notebook"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </section>
@@ -436,8 +481,8 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {activeProducts.map((product) => (
-                    <CartaoServico key={product.id} product={product} />
+                  {activeProducts.map((product, i) => (
+                    <CartaoServico key={product.id} product={product} largo={i === 0} />
                   ))}
                 </div>
               </div>
@@ -585,8 +630,8 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
               </div>
 
               <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {activeProducts.map((product) => (
-                  <CartaoServico key={product.id} product={product} />
+                {activeProducts.map((product, i) => (
+                  <CartaoServico key={product.id} product={product} largo={i === 0} />
                 ))}
               </div>
             </div>
@@ -676,7 +721,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
                     Fundada por Eduardo Amaral em Jaraguá do Sul/SC, a Antum nasceu para resolver um problema comum em pequenas e médias empresas: perder cliente por demorar a responder e perder tempo em programas que não conversam entre si.
                   </p>
                   <p className="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Fazemos sites, CRMs, sistemas SaaS, robôs de software (RPA), automações e a Marina SDR, nossa atendente de inteligência artificial. Explicamos cada passo antes de fazer.
+                    Fazemos robôs de software (RPA), sistemas SaaS, CRMs, aplicativos, sites, automações e a Marina SDR, nossa atendente de inteligência artificial. Explicamos cada passo antes de fazer.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm">
@@ -805,11 +850,12 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
                           onChange={(e) => setContactForm({ ...contactForm, interest: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
                         >
+                          <option>RPA: robôs de software</option>
                           <option>Marina SDR (R$ 59,90/mês)</option>
                           <option>Sites e Landing Pages</option>
                           <option>CRM de vendas</option>
                           <option>Sistema SaaS sob medida</option>
-                          <option>RPA: robôs de software</option>
+                          <option>Aplicativo para celular</option>
                           <option>Automações com IA (n8n)</option>
                         </select>
                       </div>
@@ -862,6 +908,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
           </section>
         )}
 
+        {activePage === 'sistemas' && <PaginaSistemas portfolio={publishedPortfolio} />}
         {activePage === 'modelos' && <PaginaModelos />}
         {activePage === 'outra' && children}
       </main>
@@ -884,6 +931,12 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
               className="hover:text-slate-950 dark:hover:text-white cursor-pointer"
             >
               Home
+            </LinkInterno>
+            <LinkInterno
+              para={CAMINHOS.sistemas}
+              className="hover:text-slate-950 dark:hover:text-white cursor-pointer"
+            >
+              RPA, SaaS e CRM
             </LinkInterno>
             <LinkInterno
               para={CAMINHOS.produtos}

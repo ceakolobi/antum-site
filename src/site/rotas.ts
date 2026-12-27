@@ -7,6 +7,7 @@ import { articlesData as articles } from '../data/articles';
 export type PaginaPublica =
   | 'home'
   | 'produtos'
+  | 'sistemas'
   | 'servico'
   | 'portfolio'
   | 'projeto'
@@ -24,6 +25,7 @@ export interface Rota {
 
 export const CAMINHOS = {
   home: '/',
+  sistemas: '/rpa-saas-crm',
   produtos: '/servicos',
   modelos: '/modelos',
   portfolio: '/portfolio',
@@ -51,6 +53,9 @@ const COM_SUBPAGINAS = ['/planos', '/cadastro', CAMINHO_CLIENTE];
 /** Endereços do site antigo que mudaram. O servidor manda para o novo com 301 (o Google acompanha). */
 export const REDIRECIONAR: Record<string, string> = {
   '/solucoes': '/servicos',
+  '/rpa': '/rpa-saas-crm',
+  '/saas': '/rpa-saas-crm',
+  '/crm': '/rpa-saas-crm',
   '/clientes': '/portfolio',
   '/portfolio/marina-sdr': '/portfolio/marina-sdr-produto',
   '/portfolio/nefi': '/portfolio/nexus-rpa',
@@ -107,12 +112,16 @@ export interface MetaPagina {
 const IMAGEM_PADRAO = SERVICOS[0].imagem;
 const FIXAS: Partial<Record<PaginaPublica, [string, string]>> = {
   home: [
-    'Antum | Sites, CRM, SaaS, RPA e automação com IA',
-    'Antum Tecnologia em Jaraguá do Sul/SC. Sites, CRM, sistemas SaaS, robôs de software (RPA), automações com IA e a atendente de WhatsApp Marina SDR.',
+    'Antum | RPA, SaaS, CRM, sites e automação com IA',
+    'Antum Tecnologia em Jaraguá do Sul/SC. Robôs de software (RPA), sistemas SaaS, CRM, aplicativos, sites e a atendente de WhatsApp Marina SDR.',
+  ],
+  sistemas: [
+    'RPA, SaaS e CRM para empresas | Antum',
+    'Robôs de software que fazem o trabalho repetido, sistemas sob medida, CRM de vendas e aplicativos. Veja exemplos e descubra qual é o seu caso.',
   ],
   produtos: [
     'Serviços | Antum',
-    'Atendente de IA, sites, CRM, sistemas sob medida, robôs de software e automações. Veja o que é cada um, como funciona e um exemplo do dia a dia.',
+    'Robôs de software, sistemas sob medida, CRM, aplicativos, atendente de IA, sites e automações. Veja o que é cada um, como funciona e um exemplo do dia a dia.',
   ],
   portfolio: ['Portfólio | Antum', 'Sites, lojas, sistemas e inteligência artificial que a Antum já fez, do mais atual ao mais antigo.'],
   sobre: ['Sobre a Antum | Jaraguá do Sul/SC', 'Tecnologia que o dono da empresa entende. Conheça a Antum, de Jaraguá do Sul, Santa Catarina.'],

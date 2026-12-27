@@ -1,7 +1,7 @@
 import type { PortfolioProject } from '../types';
 
 /** Portfólio real da Antum, do mais atual ao mais antigo. Só entra projeto que abre no endereço informado. */
-export type TipoProjeto = 'Sites' | 'Lojas virtuais' | 'Sistemas e CRM' | 'Inteligência artificial';
+export type TipoProjeto = 'Sites' | 'Lojas virtuais' | 'Sistemas e CRM' | 'Aplicativos' | 'Inteligência artificial';
 
 export interface DetalheProjeto {
   tipos: TipoProjeto[];
@@ -133,12 +133,30 @@ const ITENS: Item[] = [
     summary:
       'Site com cotação online e sistema de gestão para associação de proteção veicular, da proposta à 2ª via do boleto.',
     entrega: 'Site + CRM completo',
-    imagem: img('harmony-crm-protecao-veicular'),
-    link: 'https://harmonyagro.com.br',
+    imagem: img('harmony-crm-sistema-protecao-veicular'),
+    link: 'https://harmonyagro.com.br/auth',
     tipos: ['Sistemas e CRM', 'Inteligência artificial'],
     quando: 'Em evolução contínua',
-    feito: ['Cotação online passo a passo', 'Acessos diferentes para consultor, gerente e administrador', 'Emily, a consultora virtual do site'],
+    feito: ['Cotação online passo a passo', 'Acessos diferentes para consultor, gerente e administrador', 'Consultora virtual com IA no site'],
     tecnologia: ['Supabase', 'Integração de cobrança Asaas', 'IA no site'],
+  },
+  {
+    id: 'neurovoz',
+    name: 'Neurovoz',
+    segment: 'Clínica de fonoaudiologia e terapias',
+    summary:
+      'Sistema de gestão da clínica e aplicativo ligado a ele, com agenda, equipe e documentos no mesmo lugar. O app Android está em testes e o de iPhone em preparação.',
+    entrega: 'Sistema + aplicativo',
+    imagem: img('neurovoz-sistema-aplicativo-clinica'),
+    link: 'https://crm.neurovoz.com.br',
+    tipos: ['Sistemas e CRM', 'Aplicativos'],
+    quando: 'Em evolução contínua',
+    feito: [
+      'Agenda por profissional, com pedido de remarcação pelo aplicativo',
+      'Documentos em PDF com assinatura eletrônica e QR Code',
+      'Acessos separados para administração, equipe e paciente',
+    ],
+    tecnologia: ['React Native (Expo)', 'Supabase', 'Android e iPhone'],
   },
   {
     id: 'ebooks-dr-eduardo',
@@ -416,5 +434,6 @@ export const TIPOS_PROJETO: TipoProjeto[] = [
   'Sites',
   'Lojas virtuais',
   'Sistemas e CRM',
+  'Aplicativos',
   'Inteligência artificial',
 ];

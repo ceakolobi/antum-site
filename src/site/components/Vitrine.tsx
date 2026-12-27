@@ -30,23 +30,23 @@ const Migalha: React.FC<{ para: string; nome: string; atual: string }> = ({ para
 );
 
 /** Cartão com foto de um serviço. O cartão inteiro é o link. */
-export const CartaoServico: React.FC<{ product: Product }> = ({ product }) => {
+export const CartaoServico: React.FC<{ product: Product; largo?: boolean }> = ({ product, largo }) => {
   const servico = servicoPorSlug(product.slug);
   return (
-    <LinkInterno para={caminhoServico(product.slug)} className={CARTAO}>
+    <LinkInterno para={caminhoServico(product.slug)} className={`${CARTAO} ${largo ? 'md:col-span-2 lg:col-span-3 lg:flex-row' : ''}`}>
       {servico && (
-        <div className="aspect-[16/9] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div className={`aspect-[16/9] bg-slate-100 dark:bg-slate-800 overflow-hidden ${largo ? 'lg:w-1/2 lg:aspect-[2/1] shrink-0' : ''}`}>
           <ImageWithFallback src={servico.imagem} alt={servico.alt} className="w-full h-full object-cover object-[82%_center]" />
         </div>
       )}
-      <div className="p-6 flex-1 flex flex-col">
+      <div className={`p-6 flex-1 flex flex-col ${largo ? 'lg:p-10 lg:justify-center' : ''}`}>
         <div className="flex items-baseline justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
           <span>{product.name}</span>
           <span className="font-mono font-semibold text-slate-900 dark:text-white whitespace-nowrap">{product.priceLabel}</span>
         </div>
-        <h3 className="mt-2 text-xl font-bold text-slate-950 dark:text-white">{servico?.gancho || product.name}</h3>
+        <h3 className={`mt-2 font-bold text-slate-950 dark:text-white ${largo ? 'text-2xl lg:text-3xl' : 'text-xl'}`}>{servico?.gancho || product.name}</h3>
         <p className={`mt-2 mb-5 text-sm ${TEXTO}`}>{product.description}</p>
-        <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 group-hover:underline">
+        <span className={`${largo ? '' : 'mt-auto'} inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 group-hover:underline`}>
           Entender como funciona <ArrowRight className="w-4 h-4" />
         </span>
       </div>
@@ -187,12 +187,12 @@ export const PaginaServico: React.FC<{
       <section className="py-14 lg:py-20">
         <div className={AREA}>
           <h2 className={TITULO}>Conheça também</h2>
-          <div className="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {outros.map((p) => {
               const s = servicoPorSlug(p.slug)!;
               return (
-                <LinkInterno key={p.id} para={caminhoServico(p.slug)} className={`${CARTAO} last:col-span-2 lg:last:col-span-1`}>
-                  <div className="aspect-[4/3] group-last:aspect-[16/7] lg:group-last:aspect-[4/3] overflow-hidden">
+                <LinkInterno key={p.id} para={caminhoServico(p.slug)} className={CARTAO}>
+                  <div className="aspect-[4/3] overflow-hidden">
                     <ImageWithFallback src={s.imagem} alt="" fallbackTitle={s.aba} className="w-full h-full object-cover object-[82%_center]" />
                   </div>
                   <span className="p-4 text-sm font-semibold text-slate-950 dark:text-white group-hover:underline">{s.aba}</span>

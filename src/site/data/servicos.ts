@@ -21,6 +21,142 @@ const img = (nome: string) =>
 
 export const SERVICOS: ServicoBanner[] = [
   {
+    productSlug: 'rpa-robos-de-software',
+    url: 'robos-de-software-rpa',
+    aba: 'RPA',
+    gancho: 'Ainda tem gente copiando e colando o dia inteiro?',
+    resumo:
+      'O robô de software faz a parte repetitiva: abre o sistema, preenche, baixa, confere e avisa quando termina.',
+    imagem: img('rpa-robo-de-software'),
+    alt: 'Profissional conferindo documentos e contas à mão no escritório',
+    oQueE:
+      'RPA é um robô que não tem braço nem perna: é um programa que usa o computador como uma pessoa usaria, clicando e digitando, só que sem cansar.',
+    passos: [
+      'Você mostra a tarefa repetitiva, do jeito que faz hoje.',
+      'Ensinamos o robô a fazer igual e testamos juntos.',
+      'Ele roda sozinho, registra o que fez e avisa se algo der errado.',
+    ],
+    exemplo:
+      'Todo mês alguém entra em um portal, baixa documentos de cada empresa e salva nas pastas. O robô faz, a pessoa só confere.',
+    projetos: ['nexus-rpa'],
+    duvidas: [
+      {
+        pergunta: 'O robô pode errar?',
+        resposta: 'Pode, por exemplo quando o site que ele usa muda de tela. Por isso ele registra cada passo e avisa quando algo sai do esperado.',
+      },
+      {
+        pergunta: 'Ele substitui a minha equipe?',
+        resposta: 'Ele fica com o copiar e colar. A equipe confere o resultado e cuida do que precisa de gente.',
+      },
+      {
+        pergunta: 'Por onde eu começo?',
+        resposta: 'Por uma tarefa só, de preferência a mais repetida. Você vê funcionar antes de pensar na próxima.',
+      },
+    ],
+  },
+  {
+    productSlug: 'saas-sob-medida',
+    url: 'sistema-sob-medida',
+    aba: 'SaaS',
+    gancho: 'Sua empresa cresceu. A planilha não aguenta mais.',
+    resumo:
+      'Criamos o sistema da sua empresa, com o seu jeito de trabalhar. Abre no computador, no tablet e no celular.',
+    imagem: img('saas-sistema-sob-medida'),
+    alt: 'Responsável pelo estoque usando um sistema no tablet',
+    oQueE:
+      'SaaS é um sistema que funciona pela internet, sem instalar nada. Pode ser só para a sua equipe ou virar um produto que você vende por mensalidade.',
+    passos: [
+      'Entendemos como o trabalho é feito hoje, passo a passo.',
+      'Montamos o sistema por partes, e você testa cada uma.',
+      'Cada pessoa entra com a própria senha e vê só o que precisa.',
+    ],
+    exemplo:
+      'Um médico abre a agenda, o prontuário e o financeiro no mesmo lugar, em vez de usar três programas diferentes.',
+    projetos: ['drlhealth', 'drivo', 'prisma', 'yafit'],
+    duvidas: [
+      {
+        pergunta: 'Por que fazer um sistema se já existem prontos?',
+        resposta: 'Se um pronto resolve, dizemos isso. O sob medida vale quando você precisa mudar o seu jeito de trabalhar para caber no programa.',
+      },
+      {
+        pergunta: 'Preciso esperar tudo ficar pronto para usar?',
+        resposta: 'Não. O sistema é entregue por partes e você testa cada uma.',
+      },
+      {
+        pergunta: 'Posso vender esse sistema para outras empresas?',
+        resposta: 'Pode. É só avisar no começo, porque nesse caso os dados de cada empresa já nascem separados.',
+      },
+    ],
+  },
+  {
+    productSlug: 'crms-saas',
+    url: 'crm-de-vendas',
+    aba: 'CRM',
+    gancho: 'Cliente anotado no caderno é venda esquecida.',
+    resumo:
+      'O CRM guarda cada cliente, mostra em que pé está a conversa e lembra você de voltar a falar com ele.',
+    imagem: img('crm-vendas'),
+    alt: 'Vendedor conversando com uma cliente em uma loja',
+    oQueE:
+      'CRM é a agenda inteligente das suas vendas. Em vez de papel, conversa perdida e memória, tudo fica em um quadro só, do primeiro contato ao fechamento.',
+    passos: [
+      'O cliente entra pelo site, WhatsApp ou cadastro.',
+      'Você arrasta o cartão dele: novo, orçamento, negociando, fechado.',
+      'O sistema mostra quem está parado e precisa de retorno.',
+    ],
+    exemplo:
+      'Três orçamentos ficaram sem resposta na semana passada. Com o CRM, você vê os três na tela e liga hoje.',
+    projetos: ['harmony', 'brasil-redutores', 'madcorte'],
+    duvidas: [
+      {
+        pergunta: 'Meus clientes estão em uma planilha. E agora?',
+        resposta: 'Ela vira o ponto de partida. Na proposta combinamos como trazer esses clientes para o CRM.',
+      },
+      {
+        pergunta: 'Um vendedor vê os clientes do outro?',
+        resposta: 'Você escolhe. Cada pessoa tem a própria senha e vê o que você permitir.',
+      },
+      {
+        pergunta: 'Funciona no celular?',
+        resposta: 'Funciona. O CRM abre no navegador do celular, do tablet e do computador.',
+      },
+    ],
+  },
+  {
+    productSlug: 'aplicativos-celular',
+    url: 'aplicativos-de-celular',
+    aba: 'Aplicativos',
+    gancho: 'Seu cliente vive com o celular na mão. Sua empresa está nele?',
+    resumo:
+      'Criamos aplicativos para Android e iPhone, ligados ao sistema da sua empresa. Cada pessoa vê só o que é dela.',
+    imagem: img('aplicativo-android-iphone'),
+    alt: 'Mulher usando um aplicativo no celular',
+    oQueE:
+      'É o programa que fica no celular, com o ícone da sua empresa. Serve para o cliente marcar e consultar, ou para a equipe trabalhar fora do escritório.',
+    passos: [
+      'Definimos o que a pessoa precisa resolver pelo celular.',
+      'Você instala uma versão de teste no seu aparelho e diz o que mudar.',
+      'Depois de aprovado, preparamos a publicação nas lojas.',
+    ],
+    exemplo:
+      'A profissional da clínica abre o aplicativo, vê a agenda do dia e pede para remarcar um horário, sem ligar para a recepção.',
+    projetos: ['neurovoz'],
+    duvidas: [
+      {
+        pergunta: 'Funciona em Android e iPhone?',
+        resposta: 'Funciona. O mesmo projeto atende os dois. Você pode começar por um e lançar o outro depois.',
+      },
+      {
+        pergunta: 'Preciso mesmo de um aplicativo?',
+        resposta: 'Nem sempre. Um sistema que abre no navegador do celular resolve muitos casos e custa menos. Dizemos isso antes de começar.',
+      },
+      {
+        pergunta: 'Quem paga a conta das lojas?',
+        resposta: 'O Google e a Apple cobram a conta de desenvolvedor direto de quem publica. O ideal é que ela fique no nome da sua empresa, e ajudamos a abrir.',
+      },
+    ],
+  },
+  {
     productSlug: 'marina-sdr',
     url: 'marina-sdr',
     aba: 'Marina SDR',
@@ -85,108 +221,6 @@ export const SERVICOS: ServicoBanner[] = [
       {
         pergunta: 'Já tenho um site. Dá para melhorar?',
         resposta: 'Dá. Olhamos o que você tem hoje e dizemos se vale reformar ou começar outro.',
-      },
-    ],
-  },
-  {
-    productSlug: 'crms-saas',
-    url: 'crm-de-vendas',
-    aba: 'CRM',
-    gancho: 'Cliente anotado no caderno é venda esquecida.',
-    resumo:
-      'O CRM guarda cada cliente, mostra em que pé está a conversa e lembra você de voltar a falar com ele.',
-    imagem: img('crm-vendas'),
-    alt: 'Vendedor conversando com uma cliente em uma loja',
-    oQueE:
-      'CRM é a agenda inteligente das suas vendas. Em vez de papel, conversa perdida e memória, tudo fica em um quadro só, do primeiro contato ao fechamento.',
-    passos: [
-      'O cliente entra pelo site, WhatsApp ou cadastro.',
-      'Você arrasta o cartão dele: novo, orçamento, negociando, fechado.',
-      'O sistema mostra quem está parado e precisa de retorno.',
-    ],
-    exemplo:
-      'Três orçamentos ficaram sem resposta na semana passada. Com o CRM, você vê os três na tela e liga hoje.',
-    projetos: ['harmony', 'brasil-redutores', 'madcorte'],
-    duvidas: [
-      {
-        pergunta: 'Meus clientes estão em uma planilha. E agora?',
-        resposta: 'Ela vira o ponto de partida. Na proposta combinamos como trazer esses clientes para o CRM.',
-      },
-      {
-        pergunta: 'Um vendedor vê os clientes do outro?',
-        resposta: 'Você escolhe. Cada pessoa tem a própria senha e vê o que você permitir.',
-      },
-      {
-        pergunta: 'Funciona no celular?',
-        resposta: 'Funciona. O CRM abre no navegador do celular, do tablet e do computador.',
-      },
-    ],
-  },
-  {
-    productSlug: 'saas-sob-medida',
-    url: 'sistema-sob-medida',
-    aba: 'SaaS',
-    gancho: 'Sua empresa cresceu. A planilha não aguenta mais.',
-    resumo:
-      'Criamos o sistema da sua empresa, com o seu jeito de trabalhar. Abre no computador, no tablet e no celular.',
-    imagem: img('saas-sistema-sob-medida'),
-    alt: 'Responsável pelo estoque usando um sistema no tablet',
-    oQueE:
-      'SaaS é um sistema que funciona pela internet, sem instalar nada. Pode ser só para a sua equipe ou virar um produto que você vende por mensalidade.',
-    passos: [
-      'Entendemos como o trabalho é feito hoje, passo a passo.',
-      'Montamos o sistema por partes, e você testa cada uma.',
-      'Cada pessoa entra com a própria senha e vê só o que precisa.',
-    ],
-    exemplo:
-      'Um médico abre a agenda, o prontuário e o financeiro no mesmo lugar, em vez de usar três programas diferentes.',
-    projetos: ['drlhealth', 'drivo', 'prisma', 'yafit'],
-    duvidas: [
-      {
-        pergunta: 'Por que fazer um sistema se já existem prontos?',
-        resposta: 'Se um pronto resolve, dizemos isso. O sob medida vale quando você precisa mudar o seu jeito de trabalhar para caber no programa.',
-      },
-      {
-        pergunta: 'Preciso esperar tudo ficar pronto para usar?',
-        resposta: 'Não. O sistema é entregue por partes e você testa cada uma.',
-      },
-      {
-        pergunta: 'Posso vender esse sistema para outras empresas?',
-        resposta: 'Pode. É só avisar no começo, porque nesse caso os dados de cada empresa já nascem separados.',
-      },
-    ],
-  },
-  {
-    productSlug: 'rpa-robos-de-software',
-    url: 'robos-de-software-rpa',
-    aba: 'RPA',
-    gancho: 'Ainda tem gente copiando e colando o dia inteiro?',
-    resumo:
-      'O robô de software faz a parte repetitiva: abre o sistema, preenche, baixa, confere e avisa quando termina.',
-    imagem: img('rpa-robo-de-software'),
-    alt: 'Profissional conferindo documentos e contas à mão no escritório',
-    oQueE:
-      'RPA é um robô que não tem braço nem perna: é um programa que usa o computador como uma pessoa usaria, clicando e digitando, só que sem cansar.',
-    passos: [
-      'Você mostra a tarefa repetitiva, do jeito que faz hoje.',
-      'Ensinamos o robô a fazer igual e testamos juntos.',
-      'Ele roda sozinho, registra o que fez e avisa se algo der errado.',
-    ],
-    exemplo:
-      'Todo mês alguém entra em um portal, baixa documentos de cada empresa e salva nas pastas. O robô faz, a pessoa só confere.',
-    projetos: ['nexus-rpa'],
-    duvidas: [
-      {
-        pergunta: 'O robô pode errar?',
-        resposta: 'Pode, por exemplo quando o site que ele usa muda de tela. Por isso ele registra cada passo e avisa quando algo sai do esperado.',
-      },
-      {
-        pergunta: 'Ele substitui a minha equipe?',
-        resposta: 'Ele fica com o copiar e colar. A equipe confere o resultado e cuida do que precisa de gente.',
-      },
-      {
-        pergunta: 'Por onde eu começo?',
-        resposta: 'Por uma tarefa só, de preferência a mais repetida. Você vê funcionar antes de pensar na próxima.',
       },
     ],
   },

@@ -25,6 +25,7 @@ O visual público foi trocado; o motor (cadastro, planos, Asaas, contrato, brief
 
 - Página `/rpa-saas-crm` (`PaginaSistemas.tsx`): RPA em destaque, SaaS, CRM e aplicativos. `/rpa`, `/saas` e `/crm` levam a ela.
 - A ordem da lista em `servicos.ts` e `produtos.ts` é a ordem do carrossel e dos cartões; o primeiro (RPA) aparece maior.
+- Sistemas próprios: `src/site/data/sistemas.ts` alimenta o carrossel da home (um banner com logo por sistema) e as páginas `/sistemas/<nome>`. Só entra função que existe; o que está em teste é dito na página. A Marina usa a página dela, `/marina-sdr`.
 - Modelos: base Projetos PRIME (Metamove). A licença permite personalizar, publicar e prestar serviço, e proíbe vender o modelo em si.
 - Formulário de contato: grava em `site_leads` no Supabase. Se não gravar, o site avisa e indica o WhatsApp.
 - `SITE_URL` (opcional): endereço público usado nas prévias e no sitemap. Padrão `https://antum.com.br`.

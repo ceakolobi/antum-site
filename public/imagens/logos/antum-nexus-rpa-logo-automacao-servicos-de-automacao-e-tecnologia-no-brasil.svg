@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 250" fill="none">
+  <defs>
+    <!-- Metallic brushed red primary gradient -->
+    <linearGradient id="metalRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF3A42" />
+      <stop offset="12%" stop-color="#E50914" />
+      <stop offset="35%" stop-color="#C50810" />
+      <stop offset="55%" stop-color="#A5060D" />
+      <stop offset="78%" stop-color="#87050A" />
+      <stop offset="100%" stop-color="#550205" />
+    </linearGradient>
+
+    <!-- Top highlight bevel -->
+    <linearGradient id="bevelLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA4A8" stop-opacity="0.8" />
+      <stop offset="4%" stop-color="#FFFFFF" stop-opacity="0.4" />
+      <stop offset="15%" stop-color="#E50914" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Side tapered line gradient Left -->
+    <linearGradient id="taperLeft" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0" />
+      <stop offset="30%" stop-color="#B91C1C" />
+      <stop offset="70%" stop-color="#E50914" />
+      <stop offset="100%" stop-color="#FF3A42" />
+    </linearGradient>
+
+    <!-- Side tapered line gradient Right -->
+    <linearGradient id="taperRight" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FF3A42" />
+      <stop offset="30%" stop-color="#E50914" />
+      <stop offset="70%" stop-color="#B91C1C" />
+      <stop offset="100%" stop-color="#E50914" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Shadow for depth and contrast in both light and dark modes -->
+    <filter id="logoShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <g filter="url(#logoShadow)">
+    <!-- ==================== LETTER N ==================== -->
+    <g>
+      <path d="M 6 18 L 50 18 L 166 148 L 166 18 L 210 18 L 210 162 L 166 162 L 50 32 L 50 162 L 6 162 Z" fill="url(#metalRed)" />
+      <!-- Bevel Top Edge -->
+      <path d="M 6 18 L 210 18 L 210 23 L 6 23 Z" fill="url(#bevelLight)" />
+    </g>
+
+    <!-- ==================== LETTER E ==================== -->
+    <g>
+      <path d="M 230 18 L 398 18 L 398 56 L 278 56 L 278 72 L 378 72 L 378 106 L 278 106 L 278 124 L 398 124 L 398 162 L 230 162 Z" fill="url(#metalRed)" />
+      <path d="M 230 18 L 398 18 L 398 23 L 230 23 Z" fill="url(#bevelLight)" />
+    </g>
+
+    <!-- ==================== LETTER X ==================== -->
+    <g>
+      <!-- Main Crossing diagonal 1 -->
+      <path d="M 414 18 L 464 18 L 520 84 L 576 18 L 626 18 L 548 108 L 630 162 L 580 162 L 518 98 L 458 162 L 408 162 L 490 74 Z" fill="url(#metalRed)" />
+      <path d="M 414 18 L 626 18 L 626 23 L 414 23 Z" fill="url(#bevelLight)" />
+    </g>
+
+    <!-- ==================== LETTER U ==================== -->
+    <g>
+      <path d="M 632 18 L 678 18 L 678 114 C 678 132 694 142 724 142 C 754 142 770 132 770 114 L 770 18 L 816 18 L 816 116 C 816 148 782 164 724 164 C 666 164 632 148 632 116 Z" fill="url(#metalRed)" />
+      <path d="M 632 18 L 816 18 L 816 23 L 632 23 Z" fill="url(#bevelLight)" />
+    </g>
+
+    <!-- ==================== LETTER S ==================== -->
+    <g>
+      <path d="M 826 54 C 826 26 866 18 922 18 C 978 18 1014 28 1014 58 L 968 58 C 968 44 950 38 922 38 C 890 38 872 44 872 54 C 872 64 882 68 912 72 L 950 78 C 994 84 1016 98 1016 124 C 1016 156 976 164 920 164 C 862 164 824 150 824 118 L 870 118 C 870 134 890 142 920 142 C 952 142 970 134 970 122 C 970 112 958 106 932 102 L 890 96 C 846 88 826 76 826 54 Z" fill="url(#metalRed)" />
+      <path d="M 866 18 L 978 18 L 978 23 L 866 23 Z" fill="url(#bevelLight)" />
+    </g>
+
+    <!-- ==================== SUBTITLE RPA WITH TAPERED WINGS ==================== -->
+    
+    <!-- Left Tapered Line: Point at left, thicker at center -->
+    <path d="M 6 210 Q 150 206, 298 204 L 298 214 Q 150 212, 6 210 Z" fill="url(#taperLeft)" />
+
+    <!-- Letter R -->
+    <g>
+      <path d="M 330 182 L 390 182 C 408 182 420 188 420 202 C 420 214 410 220 398 222 L 422 244 L 402 244 L 380 224 L 350 224 L 350 244 L 330 244 Z M 350 196 L 350 210 L 386 210 C 394 210 398 206 398 202 C 398 198 394 196 386 196 Z" fill="url(#metalRed)" />
+    </g>
+
+    <!-- Letter P -->
+    <g>
+      <path d="M 466 182 L 524 182 C 542 182 552 190 552 206 C 552 220 542 228 524 228 L 486 228 L 486 244 L 466 244 Z M 486 196 L 486 214 L 520 214 C 528 214 532 210 532 206 C 532 200 528 196 520 196 Z" fill="url(#metalRed)" />
+    </g>
+
+    <!-- Letter A -->
+    <g>
+      <path d="M 590 244 L 638 182 L 658 182 L 706 244 L 684 244 L 670 226 L 624 226 L 610 244 Z M 632 212 L 664 212 L 648 192 Z" fill="url(#metalRed)" />
+    </g>
+
+    <!-- Right Tapered Line: Thicker at center, point at right -->
+    <path d="M 722 204 Q 860 206, 1014 210 Q 860 212, 722 214 Z" fill="url(#taperRight)" />
+  </g>
+</svg>

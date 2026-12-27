@@ -15,12 +15,14 @@ import { MODELOS } from '../data/modelos';
 import { DETALHES_PORTFOLIO, TIPOS_PROJETO, type TipoProjeto } from '../data/portfolio';
 import { BannerCarousel } from './ServiceBanner';
 import { ImageWithFallback } from './ImageWithFallback';
-import { LinkInterno, navegar } from './LinkInterno';
+import { LinkInterno } from './LinkInterno';
 import { CartaoProjeto, CartaoServico, PaginaNaoEncontrada, PaginaProjeto, PaginaServico } from './Vitrine';
-import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, caminhoServico, type PaginaPublica } from '../rotas';
+import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, type PaginaPublica } from '../rotas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
 import { AntumLogo, ThemeToggle, type ThemeMode } from './BrandChrome';
 import { PaginaModelos } from './PaginaModelos';
+import { GradeSistemas, PaginaSistema } from './Sistemas';
+import { sistemaPorUrl } from '../data/sistemas';
 import { PaginaSistemas, TAREFAS_ROBO } from './PaginaSistemas';
 
 type PublicSection = keyof typeof CAMINHOS;
@@ -80,7 +82,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
     (activePage === 'servico' && !servicoAberto) ||
     (activePage === 'projeto' && !projetoAberto);
   /** A aba do menu continua marcada dentro de um serviço ou projeto. */
-  const abaAtiva = activePage === 'servico' ? 'produtos' : activePage === 'projeto' ? 'portfolio' : activePage;
+  const abaAtiva = activePage === 'servico' ? 'produtos' : activePage === 'sistema' ? 'sistemas' : activePage === 'projeto' ? 'portfolio' : activePage;
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -250,7 +252,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
       <main className="flex-1">
         {activePage === 'home' && (
           <>
-            <BannerCarousel onSaibaMais={(slug) => navegar(caminhoServico(slug))} />
+            <BannerCarousel />
 
             {/* Hero Section */}
             <section className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
@@ -386,6 +388,14 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 </div>
+              </div>
+            </section>
+
+            <section className="py-16 lg:py-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">Sistemas criados pela Antum</h2>
+                <p className="mt-2 mb-8 text-slate-600 dark:text-slate-300 max-w-2xl">Já prontos ou em teste. Escolha um para ver tudo o que ele faz.</p>
+                <GradeSistemas />
               </div>
             </section>
 
@@ -908,6 +918,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
           </section>
         )}
 
+        {activePage === 'sistema' && sistemaPorUrl(itemSlug!) && <PaginaSistema key={itemSlug} sistema={sistemaPorUrl(itemSlug!)!} />}
         {activePage === 'sistemas' && <PaginaSistemas portfolio={publishedPortfolio} />}
         {activePage === 'modelos' && <PaginaModelos />}
         {activePage === 'outra' && children}

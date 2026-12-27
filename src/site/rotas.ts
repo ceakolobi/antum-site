@@ -1,6 +1,7 @@
 import { SERVICOS } from './data/servicos';
 import { PORTFOLIO_ANTUM } from './data/portfolio';
 import { MODELOS } from './data/modelos';
+import { SISTEMAS, caminhoSistema, sistemaPorUrl } from './data/sistemas';
 import { articlesData as articles } from '../data/articles';
 
 /** Endereços do site. Usado pelo navegador e pelo servidor (título e foto de cada link). */
@@ -8,6 +9,7 @@ export type PaginaPublica =
   | 'home'
   | 'produtos'
   | 'sistemas'
+  | 'sistema'
   | 'servico'
   | 'portfolio'
   | 'projeto'
@@ -53,6 +55,8 @@ const COM_SUBPAGINAS = ['/planos', '/cadastro', CAMINHO_CLIENTE];
 /** Endereços do site antigo que mudaram. O servidor manda para o novo com 301 (o Google acompanha). */
 export const REDIRECIONAR: Record<string, string> = {
   '/solucoes': '/servicos',
+  '/sistemas': '/rpa-saas-crm',
+  '/sistemas/marina-sdr': '/marina-sdr',
   '/rpa': '/rpa-saas-crm',
   '/saas': '/rpa-saas-crm',
   '/crm': '/rpa-saas-crm',
@@ -87,6 +91,7 @@ export function lerRota(caminhoBruto: string): Rota {
       const s = SERVICOS.find((x) => x.url === item);
       if (s) return { pagina: 'servico', slug: s.productSlug };
     }
+    if (base === 'sistemas' && sistemaPorUrl(item)) return { pagina: 'sistema', slug: item };
     if (base === 'portfolio') {
       try {
         return { pagina: 'projeto', slug: decodeURIComponent(item) };
@@ -152,6 +157,10 @@ export function metaDaRota(caminho: string): MetaPagina {
     return { ...monta(base[0], base[1]), oculta: base[2] };
   }
   if (rota.pagina === 'modelos') return monta(FIXAS.modelos![0], FIXAS.modelos![1], MODELOS[0].imagem);
+  if (rota.pagina === 'sistema') {
+    const s = sistemaPorUrl(rota.slug!)!;
+    return monta(`${s.nome}: ${s.tipo} | Antum`, s.descricaoGoogle, s.imagem);
+  }
   if (rota.pagina === 'servico') {
     const s = SERVICOS.find((x) => x.productSlug === rota.slug);
     return s ? monta(`${s.aba} | Antum`, `${s.gancho} ${s.resumo}`, s.imagem) : inexistente;
@@ -169,6 +178,7 @@ export const enderecosPublicos = () => [
   '/marina-sdr',
   ...Object.keys(OUTRAS).filter((c) => !OUTRAS[c][2]),
   ...articles.map((a) => `/conteudo/${a.slug}`),
+  ...SISTEMAS.filter((s) => !s.paginaPropria).map(caminhoSistema),
   ...SERVICOS.map((s) => `/servicos/${s.url}`),
   ...PORTFOLIO_ANTUM.filter((p) => p.published).map((p) => caminhoProjeto(p.id)),
 ];

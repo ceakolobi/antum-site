@@ -17,6 +17,7 @@ import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
 import { ImageWithFallback } from './ImageWithFallback';
 import { LinkInterno } from './LinkInterno';
 import { ServiceBanner } from './ServiceBanner';
+import { GradeSistemas } from './Sistemas';
 import { CartaoProjeto } from './Vitrine';
 
 const AREA = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -97,7 +98,6 @@ const Parte: React.FC<{ servico: ServicoBanner; titulo: string; inverter?: boole
 export const PaginaSistemas: React.FC<{ portfolio: PortfolioProject[] }> = ({ portfolio }) => {
   const rpa = servicoPorSlug('rpa-robos-de-software')!;
   const projetos = (ids: string[]) => ids.map((id) => portfolio.find((p) => p.id === id)).filter((p): p is PortfolioProject => Boolean(p));
-  const nexus = projetos(['nexus-rpa']);
 
   return (
     <article>
@@ -194,17 +194,15 @@ export const PaginaSistemas: React.FC<{ portfolio: PortfolioProject[] }> = ({ po
         </div>
       </section>
 
-      {nexus.length > 0 && (
         <section className="py-14 lg:py-20 border-b border-slate-200 dark:border-slate-800">
           <div className={AREA}>
-            <h2 className={TITULO}>A nossa própria plataforma de robôs</h2>
-            <p className={`mt-3 max-w-2xl ${TEXTO}`}>O NEXUS RPA é da Antum e já está em uso. Clique para conhecer.</p>
+            <h2 className={TITULO}>Sistemas criados pela Antum</h2>
+            <p className={`mt-3 max-w-2xl ${TEXTO}`}>O NEXUS RPA é a nossa plataforma de robôs. Conheça também os outros.</p>
             <div className="mt-8">
-              <CartaoProjeto projeto={nexus[0]} largo />
+              <GradeSistemas />
             </div>
           </div>
         </section>
-      )}
 
       <Parte servico={servicoPorSlug('saas-sob-medida')!} titulo="SaaS: o sistema com o jeito da sua empresa" projetos={projetos(['drlhealth', 'drivo', 'yafit'])} />
       <Parte servico={servicoPorSlug('crms-saas')!} titulo="CRM: nenhum cliente esquecido" inverter projetos={projetos(['harmony', 'brasil-redutores', 'madcorte'])} />

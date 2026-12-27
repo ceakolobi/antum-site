@@ -3,6 +3,7 @@ import { ArrowRight, Check, ChevronDown, ExternalLink, MessageSquare } from 'luc
 import type { PortfolioProject, Product } from '../types';
 import { SERVICOS, servicoPorSlug } from '../data/servicos';
 import { DETALHES_PORTFOLIO } from '../data/portfolio';
+import { caminhoSistema, sistemaDoProjeto } from '../data/sistemas';
 import { CAMINHOS, caminhoProjeto, caminhoServico } from '../rotas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl, sanitizeExternalUrl } from '../utils/br';
 import { ImageWithFallback } from './ImageWithFallback';
@@ -210,6 +211,7 @@ export const PaginaServico: React.FC<{
 export const PaginaProjeto: React.FC<{ projeto: PortfolioProject; portfolio: PortfolioProject[] }> = ({ projeto, portfolio }) => {
   const d = DETALHES_PORTFOLIO[projeto.id];
   const servicos = SERVICOS.filter((s) => s.projetos.includes(projeto.id));
+  const sistema = sistemaDoProjeto(projeto.id);
   const posicao = portfolio.findIndex((p) => p.id === projeto.id);
   const proximos = [1, 2, 3]
     .map((n) => portfolio[(posicao + n) % portfolio.length])
@@ -228,6 +230,13 @@ export const PaginaProjeto: React.FC<{ projeto: PortfolioProject; portfolio: Por
               {projeto.resultMetric}
               {d && ` · ${d.quando}`}
             </p>
+            {sistema && (
+              <p className="mt-4">
+                <a href={caminhoSistema(sistema)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline">
+                  Ver tudo o que o {sistema.nome} faz <ArrowRight className="w-4 h-4" />
+                </a>
+              </p>
+            )}
             <div className="mt-6 flex flex-wrap items-center gap-3">
               {projeto.liveUrl ? (
                 <a href={sanitizeExternalUrl(projeto.liveUrl)} target="_blank" rel="noopener noreferrer" className={PRIMARIO}>

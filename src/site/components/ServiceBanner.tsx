@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageSquare, Pause, Play } from 'lucide-react';
-import { SERVICOS, type ServicoBanner } from '../data/servicos';
+import type { ServicoBanner } from '../data/servicos';
+import { SISTEMAS } from '../data/sistemas';
+import { BannerSistema } from './Sistemas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
 
 const TEMPO_MS = 7000;
@@ -63,8 +65,8 @@ export const ServiceBanner: React.FC<{
   </div>
 );
 
-/** Carrossel da home: um banner por serviço, com pausa e respeito a quem desliga animações. */
-export const BannerCarousel: React.FC<{ onSaibaMais: (slug: string) => void }> = ({ onSaibaMais }) => {
+/** Carrossel da home: um banner por sistema, com a logo dele, com pausa e respeito a quem desliga animações. */
+export const BannerCarousel: React.FC = () => {
   const [atual, setAtual] = useState(0);
   const [pausado, setPausado] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
@@ -73,18 +75,18 @@ export const BannerCarousel: React.FC<{ onSaibaMais: (slug: string) => void }> =
 
   useEffect(() => {
     if (pausado || emUso) return;
-    const t = window.setTimeout(() => setAtual((i) => (i + 1) % SERVICOS.length), TEMPO_MS);
+    const t = window.setTimeout(() => setAtual((i) => (i + 1) % SISTEMAS.length), TEMPO_MS);
     return () => window.clearTimeout(t);
   }, [atual, pausado, emUso]);
 
-  const mover = (d: number) => setAtual((i) => (i + d + SERVICOS.length) % SERVICOS.length);
+  const mover = (d: number) => setAtual((i) => (i + d + SISTEMAS.length) % SISTEMAS.length);
   const botao =
     'p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
 
   return (
     <section
       aria-roledescription="carrossel"
-      aria-label="Serviços da Antum"
+      aria-label="Sistemas da Antum"
       onMouseEnter={() => setEmUso(true)}
       onMouseLeave={() => setEmUso(false)}
       onFocus={() => setEmUso(true)}
@@ -92,29 +94,24 @@ export const BannerCarousel: React.FC<{ onSaibaMais: (slug: string) => void }> =
       className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
     >
       <div className="grid grid-cols-1 max-w-[1990px] mx-auto">
-        {SERVICOS.map((s, i) => (
+        {SISTEMAS.map((s, i) => (
           <div
-            key={s.productSlug}
+            key={s.id}
             aria-hidden={i !== atual}
             inert={i !== atual}
             className={`[grid-area:1/1] bg-[#0B1120] transition-opacity duration-500 motion-reduce:transition-none ${
               i === atual ? 'opacity-100 z-10' : 'opacity-0'
             }`}
           >
-            <ServiceBanner
-              servico={s}
-              titulo="p"
-              prioridade={i === 0}
-              onSaibaMais={() => onSaibaMais(s.productSlug)}
-            />
+            <BannerSistema sistema={s} prioridade={i === 0} />
           </div>
         ))}
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1">
-          {SERVICOS.map((s, i) => (
+          {SISTEMAS.map((s, i) => (
             <button
-              key={s.productSlug}
+              key={s.id}
               type="button"
               onClick={() => setAtual(i)}
               aria-current={i === atual}
@@ -124,7 +121,7 @@ export const BannerCarousel: React.FC<{ onSaibaMais: (slug: string) => void }> =
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              {s.aba}
+              {s.nome}
             </button>
           ))}
         </div>

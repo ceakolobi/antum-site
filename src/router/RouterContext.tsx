@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { EVENTO, navegar } from '../site/components/LinkInterno';
 
 interface RouterContextType {
   currentPath: string;
@@ -37,16 +38,14 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children }) => {
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener(EVENTO, handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener(EVENTO, handlePopState);
+    };
   }, []);
 
-  const navigate = (path: string) => {
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, '', path);
-      setCurrentPath(path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  const navigate = navegar;
 
   const openMarinaModal = (initialPrompt?: string) => {
     if (initialPrompt) {

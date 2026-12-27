@@ -1,7 +1,9 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import { registrarFinanceiro } from './server/financeiro';
+import { REDIRECIONAR, enderecosPublicos, metaDaRota } from './src/site/rotas';
 
 dotenv.config();
 
@@ -55,7 +57,16 @@ let lastLead: { at: string | null; stored: boolean; error: string | null } = {
 app.post('/api/lead', async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
-  const { name, company, contact, challenge, solutionOfInterest } = req.body || {};
+  const ip = (req.headers['cf-connecting-ip'] || req.ip || '').toString().slice(0, 64);
+  if (!chatLimite(`lead:${ip}`, 8, 10 * 60_000)) return res.status(429).json({ success: false, error: 'muitas_tentativas' });
+  const corpo = (req.body || {}) as Record<string, unknown>;
+  const texto = (k: string, max: number) => (typeof corpo[k] === 'string' ? (corpo[k] as string).trim().slice(0, max) : '');
+  const name = texto('name', 150);
+  const company = texto('company', 150);
+  const contact = texto('contact', 250);
+  const challenge = texto('challenge', 3000);
+  const solutionOfInterest = texto('solutionOfInterest', 150);
+  if (!contact && !challenge) return res.status(400).json({ success: false, error: 'dados_incompletos' });
   const lead = {
     p_name: name || null,
     p_company: company || null,
@@ -92,7 +103,8 @@ app.post('/api/lead', async (req, res) => {
     const message = String((err as { message?: string })?.message ?? err);
     lastLead = { at: new Date().toISOString(), stored: false, error: message.slice(0, 400) };
     console.error('[LEAD NAO GRAVADO NO BANCO]', message, JSON.stringify(lead));
-    return res.json({ success: true, leadId: null, message: 'Solicitação registrada com sucesso.' });
+    // O contato nao foi gravado: o site avisa e oferece o WhatsApp, em vez de dizer que deu certo.
+    return res.status(502).json({ success: false, error: 'nao_registrado' });
   }
 });
 
@@ -271,6 +283,33 @@ app.use(
 // Arquivo inexistente dentro de /marina-sdr: 404 de verdade (sem cair no fallback do SPA)
 app.use('/marina-sdr', (req, res) => res.status(404).type('text/plain').send('Not found'));
 
+// --- Título, foto e endereço de cada página -----------------------------------
+const escaparHtml = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Título, descrição e foto de cada página, para o Google e para a prévia do link no WhatsApp. */
+function paginaComMeta(modelo: string, caminho: string, base: string): { html: string; status: number } {
+  const meta = metaDaRota(caminho);
+  const titulo = escaparHtml(meta.titulo);
+  const descricao = escaparHtml(meta.descricao);
+  const url = escaparHtml(base + (caminho === '/' ? '/' : caminho.replace(/\/+$/, '')));
+  const extras = [
+    `<meta property="og:image" content="${escaparHtml(base + meta.imagem)}" />`,
+    '<meta property="og:locale" content="pt_BR" />',
+    meta.status === 200 ? `<meta property="og:url" content="${url}" /><link rel="canonical" href="${url}" />` : '',
+    meta.oculta ? '<meta name="robots" content="noindex" />' : '',
+  ].join('');
+  const html = modelo
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${titulo}</title>`)
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/, () => `<meta name="description" content="${descricao}" />`)
+    .replace(/<meta\s+property="og:title"[\s\S]*?\/>/, () => `<meta property="og:title" content="${titulo}" />`)
+    .replace(/<meta\s+property="og:description"[\s\S]*?\/>/, () => `<meta property="og:description" content="${descricao}" />`)
+    .replace('</head>', () => `${extras}</head>`);
+  return { html, status: meta.status };
+}
+
+for (const [de, para] of Object.entries(REDIRECIONAR)) app.get(de, (_req, res) => res.redirect(301, para));
+
 // Vite / Static setup
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
@@ -282,9 +321,22 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    const modelo = fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+    const base = (process.env.SITE_URL || 'https://antum.com.br').replace(/\/+$/, '');
+    app.get('/sitemap.xml', (_req, res) => {
+      const urls = enderecosPublicos().map((u) => `<url><loc>${escaparHtml(base + u)}</loc></url>`).join('');
+      res
+        .type('application/xml')
+        .send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
+    });
+    app.use(express.static(distPath, { index: false }));
     app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      // Arquivo ou API que nao existe nao vira pagina.
+      if (req.path.startsWith('/api/') || /\.[a-z0-9]{2,5}$/i.test(req.path)) {
+        return res.status(404).type('text/plain').send('Não encontrado');
+      }
+      const { html, status } = paginaComMeta(modelo, req.path, base);
+      res.status(status).type('html').send(html);
     });
   }
 

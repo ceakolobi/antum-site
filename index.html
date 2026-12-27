@@ -6,23 +6,20 @@
     <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ANTUM — AI & Automation Studio</title>
-    <meta name="description" content="Estúdio de Inteligência Artificial, agentes inteligentes, automações de processos, RPA e software sob medida. Transformamos processos manuais em sistemas que trabalham sozinhos." />
+    <title>Antum | Sites, CRM, SaaS, RPA e automação com IA</title>
+    <meta name="description" content="Antum Tecnologia em Jaraguá do Sul/SC. Sites, CRM, sistemas SaaS, robôs de software (RPA), automações com IA e a atendente de WhatsApp Marina SDR." />
     
     <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="ANTUM — AI & Automation Studio" />
-    <meta property="og:description" content="Estúdio de Inteligência Artificial, agentes inteligentes, automações de processos, RPA e software sob medida. Transformamos processos manuais em sistemas que trabalham sozinhos." />
+    <meta property="og:title" content="Antum | Sites, CRM, SaaS, RPA e automação com IA" />
+    <meta property="og:description" content="Antum Tecnologia em Jaraguá do Sul/SC. Sites, CRM, sistemas SaaS, robôs de software (RPA), automações com IA e a atendente de WhatsApp Marina SDR." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ANTUM" />
-    <meta property="og:url" content="https://antum.com.br/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ANTUM — AI & Automation Studio" />
-    <meta name="twitter:description" content="Estúdio de Inteligência Artificial, agentes de IA, automações e sistemas inteligentes." />
 
-    <!-- Google Fonts: Syne + Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -30,23 +27,33 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "ANTUM",
-      "legalName": "ANTUM AI & Automation Studio",
       "url": "https://antum.com.br/",
-      "logo": "https://antum.com.br/logo.svg",
-      "description": "Estúdio especializado em Inteligência Artificial, agentes autônomos, RPA e automação de processos para empresas.",
+      "logo": "https://antum.com.br/assets/antum-logo-full.png",
+      "description": "Antum Tecnologia em Jaraguá do Sul/SC. Sites, CRM, sistemas SaaS, robôs de software (RPA), automações com IA e a atendente de WhatsApp Marina SDR.",
       "sameAs": [
         "https://www.linkedin.com/company/antum-tecnologia",
-        "https://instagram.com/antum.ai"
+        "https://www.instagram.com/antumautomacao/"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "Sales and Commercial",
-        "availableLanguage": ["Portuguese", "English"]
+        "availableLanguage": ["Portuguese"]
       }
     }
     </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('antum_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-cyan-500/25 selection:text-cyan-200 min-h-screen">
+  <body class="antialiased selection:bg-[#1D4ED8]/15">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -17,9 +17,9 @@ import { BannerCarousel } from './ServiceBanner';
 import { ImageWithFallback } from './ImageWithFallback';
 import { LinkInterno } from './LinkInterno';
 import { CartaoProjeto, CartaoServico, PaginaNaoEncontrada, PaginaProjeto, PaginaServico } from './Vitrine';
-import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, caminhoServico, type PaginaPublica } from '../rotas';
+import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, type PaginaPublica } from '../rotas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
-import { ITENS_SISTEMAS, MenuSistemas } from './MenuSistemas';
+import { MenuCelular, MenuComputador } from './MenuPrincipal';
 import { AvisoCookies } from './AvisoCookies';
 import { abrirCookies } from '../utils/cookies';
 import { SeletorIdioma } from './SeletorIdioma';
@@ -28,8 +28,6 @@ import { PaginaModelos } from './PaginaModelos';
 import { GradeSistemas, PaginaSistema } from './Sistemas';
 import { sistemaPorUrl } from '../data/sistemas';
 import { PaginaSistemas, TAREFAS_ROBO } from './PaginaSistemas';
-
-type PublicSection = keyof typeof CAMINHOS;
 
 interface PublicSiteProps {
   products: Product[];
@@ -70,6 +68,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
   const [contactSuccess, setContactSuccess] = useState(false);
   const [contactError, setContactError] = useState('');
 
+  const caminho = window.location.pathname.replace(/\/+$/, '') || '/';
   const activeProducts = products.filter((p) => p.active);
   const publishedPortfolio = portfolio.filter((proj) => proj.published);
   const marinaProduct =
@@ -85,9 +84,6 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
     activePage === 'nao-encontrada' ||
     (activePage === 'servico' && !servicoAberto) ||
     (activePage === 'projeto' && !projetoAberto);
-  /** A aba do menu continua marcada dentro de um serviço ou projeto. */
-  const servicoDeSistema = activePage === 'servico' && ITENS_SISTEMAS.some((i) => i.slug === itemSlug);
-  const abaAtiva = servicoDeSistema ? 'sistemas' : activePage === 'servico' ? 'produtos' : activePage === 'sistema' ? 'sistemas' : activePage === 'projeto' ? 'portfolio' : activePage;
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,16 +127,6 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
     }
   };
 
-  const navItems: Array<{ id: PublicSection; label: string }> = [
-    { id: 'home', label: 'Home' },
-    { id: 'sistemas', label: 'Sistemas' },
-    { id: 'produtos', label: 'Serviços' },
-    { id: 'modelos', label: 'Modelos' },
-    { id: 'portfolio', label: 'Portfólio' },
-    { id: 'sobre', label: 'Sobre' },
-    { id: 'contato', label: 'Contato' },
-  ];
-
   const whatsappDirect = buildWhatsAppUrl(
     ANTUM_DEFAULT_WHATSAPP,
     'Olá! Vim pelo site da Antum e gostaria de conversar sobre um projeto.',
@@ -160,36 +146,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
             <AntumLogo size="md" />
           </LinkInterno>
 
-          {/* Zone 2: 5 concise single-line nav links */}
-          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-            {navItems.map((item) => item.id === 'sistemas' ? (
-              <MenuSistemas key={item.id} ativo={abaAtiva === 'sistemas'} slugAberto={activePage === 'servico' ? itemSlug : undefined} />
-            ) : (
-              <LinkInterno
-                key={item.id}
-                para={CAMINHOS[item.id]}
-                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
-                  abaAtiva === item.id
-                    ? 'border-[#1D4ED8] dark:border-blue-400 text-slate-950 dark:text-white'
-                    : 'border-transparent hover:text-slate-950 dark:hover:text-white'
-                }`}
-              >
-                {item.label}
-              </LinkInterno>
-            ))}
-            <LinkInterno
-              para={CAMINHO_PLANOS}
-              className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
-            >
-              Planos
-            </LinkInterno>
-            <LinkInterno
-              para={CAMINHO_CLIENTE}
-              className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
-            >
-              Área do cliente
-            </LinkInterno>
-          </nav>
+          <MenuComputador caminho={caminho} />
 
           {/* Zone 3: Theme Toggle + 1 Primary CTA */}
           <div className="flex items-center gap-2.5 shrink-0">
@@ -215,49 +172,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
         {/* Mobile drawer */}
         {mobileMenuOpen && (
           <div className="xl:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-4 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
-            {navItems.map((item) => (
-              <React.Fragment key={item.id}>
-              <LinkInterno
-                para={CAMINHOS[item.id]}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-lg ${
-                  abaAtiva === item.id
-                    ? 'text-[#1D4ED8] dark:text-blue-400 bg-blue-50/70 dark:bg-slate-800 font-semibold'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-                }`}
-              >
-                {item.label}
-              </LinkInterno>
-              {item.id === 'sistemas' && (
-                <div className="ml-3 pl-3 border-l border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-x-2">
-                  {ITENS_SISTEMAS.map((i) => (
-                    <LinkInterno
-                      key={i.slug}
-                      para={caminhoServico(i.slug)}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="px-3 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg"
-                    >
-                      {i.nome}
-                    </LinkInterno>
-                  ))}
-                </div>
-              )}
-              </React.Fragment>
-            ))}
-            <LinkInterno
-              para={CAMINHO_PLANOS}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg"
-            >
-              Planos
-            </LinkInterno>
-            <LinkInterno
-              para={CAMINHO_CLIENTE}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg"
-            >
-              Área do cliente
-            </LinkInterno>
+            <MenuCelular caminho={caminho} fechar={() => setMobileMenuOpen(false)} />
             <button
               type="button"
               onClick={() => {

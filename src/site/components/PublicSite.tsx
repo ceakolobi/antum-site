@@ -19,6 +19,7 @@ import { LinkInterno } from './LinkInterno';
 import { CartaoProjeto, CartaoServico, PaginaNaoEncontrada, PaginaProjeto, PaginaServico } from './Vitrine';
 import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, type PaginaPublica } from '../rotas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
+import { SeletorIdioma } from './SeletorIdioma';
 import { AntumLogo, ThemeToggle, type ThemeMode } from './BrandChrome';
 import { PaginaModelos } from './PaginaModelos';
 import { GradeSistemas, PaginaSistema } from './Sistemas';
@@ -186,6 +187,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
 
           {/* Zone 3: Theme Toggle + 1 Primary CTA */}
           <div className="flex items-center gap-2.5 shrink-0">
+            <SeletorIdioma />
             {activePage !== 'outra' && <ThemeToggle theme={theme} onToggle={onToggleTheme} compact />}
             <LinkInterno
               para={CAMINHO_PLANOS}

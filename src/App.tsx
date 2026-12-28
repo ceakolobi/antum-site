@@ -20,6 +20,7 @@ import { PRODUTOS } from './site/data/produtos';
 import { lerRota, metaDaRota } from './site/rotas';
 import type { Product } from './site/types';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from './site/utils/br';
+import { t } from './idioma/idioma';
 import { ativarCopiaComFonte } from './site/utils/copiaComFonte';
 
 const RouteDispatcher: React.FC = () => {
@@ -109,7 +110,7 @@ const Site: React.FC = () => {
   );
 
   useEffect(() => {
-    document.title = metaDaRota(currentPath).titulo;
+    document.title = t(metaDaRota(currentPath).titulo);
   }, [currentPath]);
 
   // Só no site público: na área do cliente e no painel a cópia continua limpa.

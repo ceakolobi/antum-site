@@ -152,7 +152,7 @@ export function metaDaRota(caminho: string): MetaPagina {
   if (rota.pagina === 'outra') {
     const limpo = limpar(caminho);
     const artigo = articles.find((a) => limpo === `/conteudo/${a.slug}`);
-    if (artigo) return monta(`${artigo.title} | Antum`, artigo.excerpt);
+    if (artigo) return monta(`${artigo.title} | Antum`, artigo.excerpt, artigo.imagem?.src);
     const base = OUTRAS[limpo] ?? OUTRAS[COM_SUBPAGINAS.find((c) => limpo.startsWith(`${c}/`))!];
     return { ...monta(base[0], base[1]), oculta: base[2] };
   }

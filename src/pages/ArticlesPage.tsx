@@ -68,6 +68,9 @@ export const ArticlesPage: React.FC = () => {
               className="group p-7 rounded-2xl bg-[#0e1424] border border-slate-800 hover:border-cyan-500/60 shadow-xl hover:shadow-cyan-950/30 transition-all flex flex-col justify-between"
             >
               <div>
+                {art.imagem && (
+                  <img src={art.imagem.src} alt={art.imagem.alt} loading="lazy" className="w-full aspect-[16/9] object-cover rounded-xl mb-5" />
+                )}
                 <div className="flex items-center justify-between mb-4 text-xs font-mono">
                   <span className="px-2.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/40 uppercase">
                     {art.category}

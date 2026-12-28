@@ -5,9 +5,11 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react({jsxImportSource: '@idioma'}), tailwindcss()],
     resolve: {
       alias: {
+        // Todo texto do site passa por src/idioma (português do Brasil e de Portugal).
+        '@idioma': path.resolve(__dirname, 'src/idioma'),
         '@': path.resolve(__dirname, '.'),
       },
     },

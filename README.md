@@ -31,3 +31,10 @@ O visual público foi trocado; o motor (cadastro, planos, Asaas, contrato, brief
 - `SITE_URL` (opcional): endereço público usado nas prévias e no sitemap. Padrão `https://antum.com.br`.
 - Voltar para o site antigo: tag `site-antigo-2026-12-27`.
 - Depois do push, clicar em **Implantar** no app `siteantum` do EasyPanel.
+
+## Idioma (Brasil e Portugal)
+
+- As bandeiras no topo trocam o texto. Link direto: `?idioma=pt` ou `?idioma=br`.
+- Escreva sempre em português do Brasil. `src/idioma/glossario.ts` troca as palavras e `src/idioma/frases.ts` guarda as frases com versão própria.
+- Contrato, cadastro, planos, área do cliente e painel ficam só no original.
+- Bandeiras: flag-icons (licença MIT).

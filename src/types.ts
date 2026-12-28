@@ -87,6 +87,9 @@ export interface Article {
   contentParagraphs: string[];
   checklist?: string[];
   conclusion: string;
+  /** De onde vieram os números e fatos do texto. */
+  fontes?: Array<{ nome: string; url: string }>;
+  imagem?: { src: string; alt: string };
   seoTitle: string;
   seoDescription: string;
 }

@@ -47,6 +47,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
               <Clock className="w-3.5 h-3.5 text-slate-500" />
               {article.readTime}
             </span>
+            {article.date.includes('/') && <span className="text-slate-400">{article.date}</span>}
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -56,6 +57,9 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed pt-2">
             {article.excerpt}
           </p>
+          {article.imagem && (
+            <img src={article.imagem.src} alt={article.imagem.alt} className="w-full aspect-[16/9] object-cover rounded-2xl mt-4" />
+          )}
         </header>
 
         {/* KEY TAKEAWAYS CALLOUT */}
@@ -108,6 +112,20 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ slug }) =>
               {article.conclusion}
             </p>
           </div>
+          {article.fontes && (
+            <div className="text-xs sm:text-sm text-slate-400">
+              <h4 className="font-bold text-slate-300 mb-2">Fontes</h4>
+              <ul className="space-y-1.5">
+                {article.fontes.map((f) => (
+                  <li key={f.url}>
+                    <a href={f.url} target="_blank" rel="noopener noreferrer" data-original className="underline underline-offset-2 hover:text-cyan-300 break-words">
+                      {f.nome}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </article>
 
         {/* DIRECT MARINA ACTION BLOCK */}

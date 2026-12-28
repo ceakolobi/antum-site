@@ -1,3 +1,4 @@
+import { t } from '../../idioma/idioma';
 export const ANTUM_DEFAULT_WHATSAPP = '5547988431352';
 
 function onlyDigits(value: string): string {
@@ -7,7 +8,7 @@ function onlyDigits(value: string): string {
 export function buildWhatsAppUrl(phone: string, message: string): string {
   const digits = onlyDigits(phone) || ANTUM_DEFAULT_WHATSAPP;
   const normalized = digits.startsWith('55') ? digits : `55${digits}`;
-  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(t(message))}`;
 }
 
 export function sanitizeExternalUrl(url?: string): string {

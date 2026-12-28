@@ -19,6 +19,8 @@ import { LinkInterno } from './LinkInterno';
 import { CartaoProjeto, CartaoServico, PaginaNaoEncontrada, PaginaProjeto, PaginaServico } from './Vitrine';
 import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, type PaginaPublica } from '../rotas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
+import { AvisoCookies } from './AvisoCookies';
+import { abrirCookies } from '../utils/cookies';
 import { SeletorIdioma } from './SeletorIdioma';
 import { AntumLogo, ThemeToggle, type ThemeMode } from './BrandChrome';
 import { PaginaModelos } from './PaginaModelos';
@@ -993,6 +995,9 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
             >
               Privacidade
             </LinkInterno>
+            <button type="button" onClick={abrirCookies} className="hover:text-slate-950 dark:hover:text-white cursor-pointer">
+              Cookies
+            </button>
             <LinkInterno
               para={CAMINHO_CLIENTE}
               className="hover:text-slate-950 dark:hover:text-white cursor-pointer"
@@ -1008,6 +1013,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
           </div>
         </div>
       </footer>
+      <AvisoCookies />
     </div>
   );
 };

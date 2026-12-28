@@ -21,6 +21,7 @@ export const FRASES: Array<[string, string]> = [
   ['paciente precisa baixar aplicativo', 'paciente precisa de descarregar uma aplicação'],
   ['conversando com', 'a conversar com'], ['trabalhando juntos', 'a trabalhar em conjunto'],
   ['dizemos se vale reformar ou começar outro', 'dizemos se compensa remodelar ou começar outro'],
+  ['Salvar minha escolha', 'Guardar a minha escolha'],
   // artigos
   ['A IA está tirando empregos', 'A IA está a tirar empregos'], ['demitir', 'despedir'], ['demissões', 'despedimentos'], ['a demissão', 'o despedimento'],
   ['cortando vagas e citando', 'a cortar postos de trabalho e a citar'], ['saía tarde copiando', 'saía tarde a copiar'], ['pega melhor', 'cai melhor'],

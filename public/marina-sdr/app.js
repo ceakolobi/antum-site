@@ -37,8 +37,12 @@
     window.gtag('js', new Date());
     window.gtag('config', id);
   }
-  loadMeta(CONFIG.metaPixelId);
-  loadGA(CONFIG.ga4Id);
+  /* Só com o "sim" dado no aviso de cookies do site. */
+  function autorizou(tipo) {
+    try { return JSON.parse(localStorage.getItem('antum_cookies') || '{}')[tipo] === true; } catch (e) { return false; }
+  }
+  if (autorizou('marketing')) loadMeta(CONFIG.metaPixelId);
+  if (autorizou('estatistica')) loadGA(CONFIG.ga4Id);
 
   function track(metaEvent, gaEvent, data, eventId) {
     try {
@@ -60,7 +64,7 @@
     try {
       var q = new URLSearchParams(location.search);
       keys.forEach(function (k) { var v = q.get(k); if (v) out[k] = v.slice(0, 80); });
-      if (Object.keys(out).length) sessionStorage.setItem('marina_utm', JSON.stringify(out));
+      if (Object.keys(out).length) { if (autorizou('estatistica')) sessionStorage.setItem('marina_utm', JSON.stringify(out)); }
       else out = JSON.parse(sessionStorage.getItem('marina_utm') || '{}');
     } catch (e) { out = out || {}; }
     return out;

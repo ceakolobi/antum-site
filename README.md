@@ -38,3 +38,10 @@ O visual público foi trocado; o motor (cadastro, planos, Asaas, contrato, brief
 - Escreva sempre em português do Brasil. `src/idioma/glossario.ts` troca as palavras e `src/idioma/frases.ts` guarda as frases com versão própria.
 - Contrato, cadastro, planos, área do cliente e painel ficam só no original.
 - Bandeiras: flag-icons (licença MIT).
+
+## Cookies e privacidade
+
+- `AvisoCookies.tsx` mostra o aviso; a escolha fica em `antum_cookies` por um ano e muda no rodapé.
+- Pixel ou Analytics só podem carregar depois de conferir essa escolha (veja `public/marina-sdr/app.js`).
+- Ao incluir um cookie novo, atualize a Política de Privacidade.
+- As fontes vêm do próprio site (Fontsource), sem chamar o Google.

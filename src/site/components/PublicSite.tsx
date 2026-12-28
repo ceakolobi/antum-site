@@ -17,8 +17,9 @@ import { BannerCarousel } from './ServiceBanner';
 import { ImageWithFallback } from './ImageWithFallback';
 import { LinkInterno } from './LinkInterno';
 import { CartaoProjeto, CartaoServico, PaginaNaoEncontrada, PaginaProjeto, PaginaServico } from './Vitrine';
-import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, type PaginaPublica } from '../rotas';
+import { CAMINHOS, CAMINHO_ADMIN, CAMINHO_CLIENTE, CAMINHO_PLANOS, caminhoServico, type PaginaPublica } from '../rotas';
 import { ANTUM_DEFAULT_WHATSAPP, buildWhatsAppUrl } from '../utils/br';
+import { ITENS_SISTEMAS, MenuSistemas } from './MenuSistemas';
 import { AvisoCookies } from './AvisoCookies';
 import { abrirCookies } from '../utils/cookies';
 import { SeletorIdioma } from './SeletorIdioma';
@@ -85,7 +86,8 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
     (activePage === 'servico' && !servicoAberto) ||
     (activePage === 'projeto' && !projetoAberto);
   /** A aba do menu continua marcada dentro de um serviço ou projeto. */
-  const abaAtiva = activePage === 'servico' ? 'produtos' : activePage === 'sistema' ? 'sistemas' : activePage === 'projeto' ? 'portfolio' : activePage;
+  const servicoDeSistema = activePage === 'servico' && ITENS_SISTEMAS.some((i) => i.slug === itemSlug);
+  const abaAtiva = servicoDeSistema ? 'sistemas' : activePage === 'servico' ? 'produtos' : activePage === 'sistema' ? 'sistemas' : activePage === 'projeto' ? 'portfolio' : activePage;
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,7 +133,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
 
   const navItems: Array<{ id: PublicSection; label: string }> = [
     { id: 'home', label: 'Home' },
-    { id: 'sistemas', label: 'RPA, SaaS e CRM' },
+    { id: 'sistemas', label: 'Sistemas' },
     { id: 'produtos', label: 'Serviços' },
     { id: 'modelos', label: 'Modelos' },
     { id: 'portfolio', label: 'Portfólio' },
@@ -160,7 +162,9 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
 
           {/* Zone 2: 5 concise single-line nav links */}
           <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-            {navItems.map((item) => (
+            {navItems.map((item) => item.id === 'sistemas' ? (
+              <MenuSistemas key={item.id} ativo={abaAtiva === 'sistemas'} slugAberto={activePage === 'servico' ? itemSlug : undefined} />
+            ) : (
               <LinkInterno
                 key={item.id}
                 para={CAMINHOS[item.id]}
@@ -210,10 +214,10 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
 
         {/* Mobile drawer */}
         {mobileMenuOpen && (
-          <div className="xl:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-4 space-y-2">
+          <div className="xl:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-4 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
             {navItems.map((item) => (
+              <React.Fragment key={item.id}>
               <LinkInterno
-                key={item.id}
                 para={CAMINHOS[item.id]}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-lg ${
@@ -224,6 +228,21 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
               >
                 {item.label}
               </LinkInterno>
+              {item.id === 'sistemas' && (
+                <div className="ml-3 pl-3 border-l border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-x-2">
+                  {ITENS_SISTEMAS.map((i) => (
+                    <LinkInterno
+                      key={i.slug}
+                      para={caminhoServico(i.slug)}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="px-3 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg"
+                    >
+                      {i.nome}
+                    </LinkInterno>
+                  ))}
+                </div>
+              )}
+              </React.Fragment>
             ))}
             <LinkInterno
               para={CAMINHO_PLANOS}
@@ -951,7 +970,7 @@ export const PublicSite: React.FC<PublicSiteProps> = ({
               para={CAMINHOS.sistemas}
               className="hover:text-slate-950 dark:hover:text-white cursor-pointer"
             >
-              RPA, SaaS e CRM
+              Sistemas
             </LinkInterno>
             <LinkInterno
               para={CAMINHOS.produtos}
